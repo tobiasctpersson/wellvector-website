@@ -113,7 +113,7 @@ export default function Hero() {
           playsInline
           preload="auto"
         >
-          <source src="/Images/Hero%20page.mp4" type="video/mp4" />
+          <source src="/images/Hero%20page.mp4" type="video/mp4" />
         </video>
         <div ref={scrimRef} className="hero-scrim" />
       </div>
