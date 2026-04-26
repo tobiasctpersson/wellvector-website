@@ -1,0 +1,363 @@
+"use client";
+
+import { useRef, useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import DottedMap from "dotted-map";
+import Image from "next/image";
+
+interface Location {
+  lat: number;
+  lng: number;
+  label?: string;
+  markerColor?: string;
+  showLabel?: boolean;
+  labelOffset?: { dx?: number; dy?: number };
+}
+
+interface MapAnnotation {
+  lat: number;
+  lng: number;
+  title: string;
+  details: string;
+  labelOffset?: { dx?: number; dy?: number };
+}
+
+interface MapProps {
+  dots?: Array<{
+    start: Location;
+    end: Location;
+  }>;
+  markers?: Location[];
+  annotations?: MapAnnotation[];
+  lineColor?: string;
+  showLabels?: boolean;
+  labelClassName?: string;
+  animationDuration?: number;
+  loop?: boolean;
+}
+
+const MAP_BG = "#171718";
+const MAP_DOT_COLOR = "#FFFFFF66";
+const MAP_VIEWBOX_WIDTH = 800;
+const MAP_VIEWBOX_HEIGHT = 400;
+const LABEL_WIDTH = 92;
+const LABEL_HEIGHT = 22;
+const ANNOTATION_WIDTH = 156;
+const ANNOTATION_HEIGHT = 32;
+
+const getLocationKey = (location: Location) =>
+  `${location.label ?? "location"}:${location.lat.toFixed(4)}:${location.lng.toFixed(4)}`;
+
+export function WorldMap({ 
+  dots = [], 
+  markers = [],
+  annotations = [],
+  lineColor = "#0ea5e9",
+  showLabels = true,
+  labelClassName = "text-sm",
+  animationDuration = 2,
+  loop = true
+}: MapProps) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [hoveredLocation, setHoveredLocation] = useState<string | null>(null);
+
+  const map = useMemo(
+    () =>
+      new DottedMap({
+        width: 200,
+        height: 100,
+        grid: "diagonal",
+        projection: { name: "mercator" },
+      }),
+    []
+  );
+
+  const svgMap = useMemo(
+    () => map.getSVG({
+      radius: 0.22,
+      color: MAP_DOT_COLOR,
+      shape: "circle",
+      backgroundColor: MAP_BG,
+    }),
+    [map]
+  );
+
+  const projectPoint = (lat: number, lng: number) => {
+    const pin = map.getPin({ lat, lng });
+    if (!pin) {
+      return {
+        x: ((lng + 180) / 360) * MAP_VIEWBOX_WIDTH,
+        y: MAP_VIEWBOX_HEIGHT / 2,
+      };
+    }
+
+    const x = pin.x * (MAP_VIEWBOX_WIDTH / map.image.width);
+    const y = pin.y * (MAP_VIEWBOX_HEIGHT / map.image.height);
+    return { x, y };
+  };
+
+  const createCurvedPath = (
+    start: { x: number; y: number },
+    end: { x: number; y: number }
+  ) => {
+    const midX = (start.x + end.x) / 2;
+    const midY = Math.min(start.y, end.y) - 50;
+    return `M ${start.x} ${start.y} Q ${midX} ${midY} ${end.x} ${end.y}`;
+  };
+
+  const mapLocations = useMemo(() => {
+    const locations = new Map<
+      string,
+      { key: string; location: Location; routeIndex: number }
+    >();
+
+    dots.forEach((dot, routeIndex) => {
+      [dot.start, dot.end].forEach((location) => {
+        const key = getLocationKey(location);
+        if (!locations.has(key)) {
+          locations.set(key, { key, location, routeIndex });
+        }
+      });
+    });
+
+    markers.forEach((location, markerIndex) => {
+      const key = getLocationKey(location);
+      if (!locations.has(key)) {
+        locations.set(key, {
+          key,
+          location,
+          routeIndex: dots.length + markerIndex,
+        });
+      }
+    });
+
+    return Array.from(locations.values());
+  }, [dots, markers]);
+
+  // Calculate animation timing
+  const staggerDelay = 0.3;
+  const totalAnimationTime = dots.length * staggerDelay + animationDuration;
+  const pauseTime = 2; // Pause for 2 seconds when all paths are drawn
+  const fullCycleDuration = totalAnimationTime + pauseTime;
+
+  return (
+    <div className="w-full aspect-[2/1] rounded-lg relative font-sans overflow-hidden" style={{ backgroundColor: MAP_BG }}>
+      <Image
+        src={`data:image/svg+xml;utf8,${encodeURIComponent(svgMap)}`}
+        className="h-full w-full pointer-events-none select-none object-fill"
+        alt="world map"
+        height={MAP_VIEWBOX_HEIGHT}
+        width={MAP_VIEWBOX_WIDTH}
+        draggable={false}
+        priority
+      />
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${MAP_VIEWBOX_WIDTH} ${MAP_VIEWBOX_HEIGHT}`}
+        className="w-full h-full absolute inset-0 pointer-events-auto select-none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <defs>
+          <linearGradient id="path-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="white" stopOpacity="0" />
+            <stop offset="5%" stopColor={lineColor} stopOpacity="1" />
+            <stop offset="95%" stopColor={lineColor} stopOpacity="1" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          
+          <filter id="glow">
+            <feMorphology operator="dilate" radius="0.5" />
+            <feGaussianBlur stdDeviation="1" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {dots.map((dot, i) => {
+          const startPoint = projectPoint(dot.start.lat, dot.start.lng);
+          const endPoint = projectPoint(dot.end.lat, dot.end.lng);
+          const curvedPath = createCurvedPath(startPoint, endPoint);
+
+          // Calculate keyframe times for this specific path
+          const startTime = (i * staggerDelay) / fullCycleDuration;
+          const endTime = (i * staggerDelay + animationDuration) / fullCycleDuration;
+          const resetTime = totalAnimationTime / fullCycleDuration;
+
+          return (
+            <g key={`path-group-${i}-${curvedPath}`}>
+              <motion.path
+                d={curvedPath}
+                fill="none"
+                stroke="url(#path-gradient)"
+                strokeWidth="1"
+                initial={{ pathLength: 0 }}
+                animate={loop ? {
+                  pathLength: [0, 0, 1, 1, 0],
+                } : {
+                  pathLength: 1
+                }}
+                transition={loop ? {
+                  duration: fullCycleDuration,
+                  times: [0, startTime, endTime, resetTime, 1],
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                  repeatDelay: 0,
+                } : {
+                  duration: animationDuration,
+                  delay: i * staggerDelay,
+                  ease: "easeInOut",
+                }}
+              />
+
+              {loop && (
+                <motion.circle
+                  key={`travel-${curvedPath}`}
+                  r="4"
+                  fill={lineColor}
+                  initial={{ offsetDistance: "0%", opacity: 0 }}
+                  animate={{
+                    offsetDistance: [null, "0%", "100%", "100%", "100%"],
+                    opacity: [0, 0, 1, 0, 0],
+                  }}
+                  transition={{
+                    duration: fullCycleDuration,
+                    times: [0, startTime, endTime, resetTime, 1],
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                    repeatDelay: 0,
+                  }}
+                  style={{
+                    offsetPath: `path('${curvedPath}')`,
+                  }}
+                />
+              )}
+            </g>
+          );
+        })}
+
+        {mapLocations.map(({ key, location, routeIndex }, i) => {
+          const point = projectPoint(location.lat, location.lng);
+          const label = location.label || `Location ${i}`;
+          const markerColor = location.markerColor ?? lineColor;
+          
+          return (
+            <g key={`point-${key}`}>
+              <motion.g
+                onHoverStart={() => setHoveredLocation(label)}
+                onHoverEnd={() => setHoveredLocation(null)}
+                className="cursor-pointer"
+                whileHover={{ scale: 1.2 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              >
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r="3"
+                  fill={markerColor}
+                  filter="url(#glow)"
+                  className="drop-shadow-lg"
+                />
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r="3"
+                  fill={markerColor}
+                  opacity="0.5"
+                >
+                  <animate
+                    attributeName="r"
+                    from="3"
+                    to="12"
+                    dur="2s"
+                    begin={`${(i % 4) * 0.25}s`}
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="opacity"
+                    from="0.6"
+                    to="0"
+                    dur="2s"
+                    begin={`${(i % 4) * 0.25}s`}
+                    repeatCount="indefinite"
+                  />
+                </circle>
+              </motion.g>
+
+              {showLabels && location.label && location.showLabel !== false && (
+                <motion.g
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 + routeIndex * 0.12, duration: 0.5 }}
+                  className="pointer-events-none"
+                >
+                  <foreignObject
+                    x={point.x - LABEL_WIDTH / 2 + (location.labelOffset?.dx ?? 0)}
+                    y={point.y - 30 + (location.labelOffset?.dy ?? 0)}
+                    width={LABEL_WIDTH}
+                    height={LABEL_HEIGHT}
+                    className="block"
+                  >
+                    <div className="flex items-center justify-center h-full">
+                      <span className="whitespace-nowrap text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/95 dark:bg-black/95 text-black dark:text-white border border-gray-200 dark:border-gray-700 shadow-sm">
+                        {location.label}
+                      </span>
+                    </div>
+                  </foreignObject>
+                </motion.g>
+              )}
+            </g>
+          );
+        })}
+
+        {showLabels && annotations.map((annotation, i) => {
+          const point = projectPoint(annotation.lat, annotation.lng);
+          const x = point.x + (annotation.labelOffset?.dx ?? 0);
+          const y = point.y + (annotation.labelOffset?.dy ?? 0);
+
+          return (
+            <motion.g
+              key={`annotation-${annotation.title}`}
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 + i * 0.12, duration: 0.5 }}
+              className="pointer-events-none"
+            >
+              <foreignObject
+                x={x}
+                y={y}
+                width={ANNOTATION_WIDTH}
+                height={ANNOTATION_HEIGHT}
+                className="block"
+              >
+                <div className="h-full rounded-md border border-white/12 bg-black/85 px-2.5 py-1 shadow-sm backdrop-blur-sm">
+                  <div className="text-[9px] font-semibold uppercase leading-none tracking-[0.18em] text-teal-200">
+                    {annotation.title}
+                  </div>
+                  <div className="mt-1 whitespace-nowrap text-[9px] font-medium leading-none text-white/80">
+                    {annotation.details}
+                  </div>
+                </div>
+              </foreignObject>
+            </motion.g>
+          );
+        })}
+      </svg>
+      
+      {/* Mobile Tooltip */}
+      <AnimatePresence>
+        {hoveredLocation && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            className="absolute bottom-4 left-4 bg-white/90 dark:bg-black/90 text-black dark:text-white px-3 py-2 rounded-lg text-sm font-medium backdrop-blur-sm sm:hidden border border-gray-200 dark:border-gray-700"
+          >
+            {hoveredLocation}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

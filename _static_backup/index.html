@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wellvector — Honoring the legacy. Powering the future.</title>
+  <meta name="description" content="Wellvector transforms decades of forgotten well files into instant, actionable intelligence. AI for the petroleum industry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Wellvector home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Wellvector W mark">
+          <rect x="0" y="0" width="64" height="64" rx="14" fill="#E8E4DB"/>
+          <text x="32" y="46" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="40" fill="#171718">W</text>
+        </svg>
+      </span>
+      <span class="brand-word">Wellvector</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#mission">Mission</a>
+      <a href="#platform">Platform</a>
+      <a href="#products">Products</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#regions">Regions</a>
+      <a href="#team">Team</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="link-quiet" href="#contact">Sign in</a>
+      <a class="btn btn-primary" href="#contact">Request demo <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <div id="mission">
+    <!-- ================= HERO ================= -->
+    <section id="top" class="hero">
+      <div class="hero-video-wrap" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="">
+          <source src="Images/Hero%20page.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="eyebrow hero-eyebrow">
+          <span class="dot"></span>
+          <span>v2.0 · Aurora platform live</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="Decades of well data, instantly.">
+          Decades of well<br>data, <em>instantly.</em>
+        </h1>
+
+        <div class="hero-sweep" aria-hidden="true"></div>
+
+        <p class="hero-sub">
+          Wellvector rescues forgotten petroleum archives — scanned reports, well logs,
+          field memos from 1969 onward — and turns them into a queryable
+          intelligence layer for the operators of today.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#contact">Book a demo <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#platform">See the platform</a>
+        </div>
+
+        <div class="hero-meta" role="group" aria-label="Platform telemetry">
+          <div class="meta-cell">
+            <div class="meta-k">DATA INDEXED</div>
+            <div class="meta-v">2.4<span class="unit">PB</span></div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-k">WELLS PARSED</div>
+            <div class="meta-v">487,210</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-k">AVG. RETRIEVAL</div>
+            <div class="meta-v">1.4<span class="unit">s</span></div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-k">REGIONS LIVE</div>
+            <div class="meta-v">14</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-glass" aria-hidden="false">
+        <div class="glass-card">
+          <div class="glass-head">
+            <span class="glass-pill">Aurora · live query</span>
+            <span class="glass-time">v1.4.0 · March 16</span>
+          </div>
+          <div class="glass-body">
+            <div class="glass-row">fetch_well_data(</div>
+            <div class="glass-row">&nbsp;&nbsp;source: <span class="tk-s">"ncs_archive"</span>,</div>
+            <div class="glass-row">&nbsp;&nbsp;year_range: <span class="tk-n">[1969, 1996]</span>,</div>
+            <div class="glass-row">&nbsp;&nbsp;format: <span class="tk-s">"pdf_scan"</span></div>
+            <div class="glass-row">)</div>
+          </div>
+          <div class="glass-foot">
+            <div class="kv"><span>WELL ID</span><span>NCS-2847-A</span></div>
+            <div class="kv"><span>FIELD</span><span>EKOFISK</span></div>
+            <div class="kv"><span>DRILLED</span><span>1971-08-14</span></div>
+            <div class="kv"><span>DEPTH</span><span>3,247 m</span></div>
+            <div class="kv"><span>STATUS</span><span class="status-ok">RESTORED</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE / TRUST ================= -->
+    <section class="marquee" aria-label="Trusted across the petroleum industry">
+      <div class="marquee-label">Trusted by operators, regulators, and research institutes</div>
+      <div class="marquee-track">
+        <div class="marquee-set">
+          <span>NORDSEA ENERGI</span><span>·</span>
+          <span>EKOFISK CONSORTIUM</span><span>·</span>
+          <span>ARAMCO RESEARCH</span><span>·</span>
+          <span>NPD ARCHIVE</span><span>·</span>
+          <span>ADNOC OFFSHORE</span><span>·</span>
+          <span>STAVANGER POLYTECHNIC</span><span>·</span>
+          <span>QATAR PETROLEUM HERITAGE</span><span>·</span>
+          <span>BERGEN GEOSCIENCE</span><span>·</span>
+        </div>
+        <div class="marquee-set" aria-hidden="true">
+          <span>NORDSEA ENERGI</span><span>·</span>
+          <span>EKOFISK CONSORTIUM</span><span>·</span>
+          <span>ARAMCO RESEARCH</span><span>·</span>
+          <span>NPD ARCHIVE</span><span>·</span>
+          <span>ADNOC OFFSHORE</span><span>·</span>
+          <span>STAVANGER POLYTECHNIC</span><span>·</span>
+          <span>QATAR PETROLEUM HERITAGE</span><span>·</span>
+          <span>BERGEN GEOSCIENCE</span><span>·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEGACY / MISSION ================= -->
+    <section id="legacy" class="legacy">
+      <div class="rule"></div>
+      <div class="legacy-grid">
+        <div class="legacy-copy">
+          <div class="section-label">Our mission</div>
+          <h2 class="display">
+            Honoring the legacy.<br/>
+            Powering the future.
+          </h2>
+          <p class="lead">
+            Wellvector exists to rescue decades of lost petroleum data and transform it
+            into instant, actionable intelligence. We believe the pioneering spirit of
+            the oil industry deserves to be preserved — not hidden.
+          </p>
+          <p class="lead">
+            Our platform, Aurora, bridges the gap between history and innovation —
+            built for the geologists, reservoir engineers, and operators rebuilding the
+            North Sea and the Arabian Gulf for a new century.
+          </p>
+          <blockquote class="pull-quote">
+            <em>"The future of finding the past."</em>
+          </blockquote>
+        </div>
+
+        <aside class="legacy-card">
+          <div class="legacy-card-grid"></div>
+          <div class="legacy-card-header">
+            <span class="lc-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="20" height="20"><rect width="32" height="32" rx="6" fill="#E8E4DB"/><text x="16" y="23" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="20" fill="#171718">W</text></svg>
+            </span>
+            <span class="lc-brand">Wellvector</span>
+            <span class="lc-tag">Aurora</span>
+          </div>
+          <div class="legacy-card-title">
+            <em>Ancient data,</em><br/>
+            accessible again<br/>
+            in seconds.
+          </div>
+          <form class="lc-input" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Fetch me data from 1996…" aria-label="Demo prompt"/>
+            <button type="submit" aria-label="Send"><span>↑</span></button>
+          </form>
+          <div class="lc-meta">
+            <span class="kv-mono"><span>SOURCE</span><span>NCS_ARCHIVE</span></span>
+            <span class="kv-mono"><span>LATENCY</span><span>1.42s</span></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= AURORA PLATFORM ================= -->
+  <section id="platform" class="platform">
+    <div class="rule"></div>
+    <div class="platform-head">
+      <div class="section-label">The Aurora platform</div>
+      <h2 class="display">Transform decades of well files<br/>into instant intelligence.</h2>
+      <p class="lead lead-narrow">
+        A four-stage pipeline that ingests scanned archives, reconstructs structured
+        data, runs reservoir-aware reasoning, and returns answers in the language
+        your engineers already speak.
+      </p>
+    </div>
+
+    <div class="pipeline">
+      <article class="step">
+        <div class="step-no">01</div>
+        <h3 class="step-title">Ingest</h3>
+        <p class="step-body">
+          Decades of paper logs, microfiche, scanned PDFs, and field memos — pulled
+          from national archives, operator vaults, and partner consortiums.
+        </p>
+        <ul class="step-list">
+          <li>NCS, ADNOC, Aramco archives</li>
+          <li>Optical & handwritten OCR</li>
+          <li>Provenance preserved</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <div class="step-no">02</div>
+        <h3 class="step-title">Reconstruct</h3>
+        <p class="step-body">
+          Domain-tuned models extract well headers, depth tables, lithology, mud
+          weights — re-assembled into a structured, queryable graph.
+        </p>
+        <ul class="step-list">
+          <li>WITSML & LAS export</li>
+          <li>Lineage on every datapoint</li>
+          <li>Geologist-in-the-loop QA</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <div class="step-no">03</div>
+        <h3 class="step-title">Reason</h3>
+        <p class="step-body">
+          Aurora agents cross-reference fields, eras, and analogues — surfacing
+          insights an engineer would otherwise need weeks of archive work to find.
+        </p>
+        <ul class="step-list">
+          <li>Reservoir analogue search</li>
+          <li>Anomaly & risk flags</li>
+          <li>Source-grounded citations</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <div class="step-no">04</div>
+        <h3 class="step-title">Deliver</h3>
+        <p class="step-body">
+          Results land where the work happens — Petrel, Techlog, Spotfire, or a
+          plain Slack channel — with citations back to the original 1971 page scan.
+        </p>
+        <ul class="step-list">
+          <li>API & SDK</li>
+          <li>Native Petrel plugin</li>
+          <li>Auditable export bundles</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section id="products" class="products" data-plan="individual">
+    <div class="rule"></div>
+    <div class="products-head">
+      <div class="section-label">Products</div>
+      <h2 class="display">Products built for<br/>oilfield intelligence.</h2>
+      <p class="lead lead-narrow">
+        Choose the layer that fits your archive, reporting, and
+        operational knowledge workflows.
+      </p>
+
+      <div class="plan-toggle" role="tablist" aria-label="Pricing plan">
+        <button class="plan-opt is-active" role="tab" aria-selected="true" data-plan="individual" type="button">Individual</button>
+        <button class="plan-opt" role="tab" aria-selected="false" data-plan="enterprise" type="button">Enterprise</button>
+        <span class="plan-thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <!-- Aurora -->
+      <article class="product-card product-flagship">
+        <div class="product-flag">Flagship</div>
+        <div class="product-icon" aria-hidden="true">
+          <!-- Land oil rig (derrick) -->
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 6 L50 58 L14 58 Z"/>
+            <path d="M32 6 L32 58"/>
+            <path d="M22 30 L42 30"/>
+            <path d="M20 38 L44 38"/>
+            <path d="M18 46 L46 46"/>
+            <path d="M26 20 L38 20"/>
+            <path d="M8 58 L56 58"/>
+            <path d="M12 58 L12 62 M52 58 L52 62" stroke-opacity=".6"/>
+            <circle cx="32" cy="14" r="1.6" fill="currentColor" stroke="none" class="ic-accent"/>
+          </svg>
+        </div>
+
+        <h3 class="product-name">Aurora</h3>
+        <p class="product-sub">Archive intelligence platform</p>
+        <p class="product-desc">
+          Convert decades of scanned well files, logs, maps, and field memos
+          into a searchable operational intelligence layer.
+        </p>
+
+        <div class="price-block">
+          <div class="price" data-plan-price>
+            <span class="price-pre" data-show-ind>From</span>
+            <span class="price-amt" data-show-ind>€790</span>
+            <span class="price-per" data-show-ind>/ month</span>
+            <span class="price-amt" data-show-ent>Custom</span>
+          </div>
+          <div class="price-note">
+            <span data-show-ind>Billed annually · single workspace</span>
+            <span data-show-ent>For teams, operators, and multi-asset deployments</span>
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-lg product-cta" href="#contact">
+          <span data-show-ind>Request Aurora demo</span>
+          <span data-show-ent>Talk to sales</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="product-divider"></div>
+
+        <ul class="product-features" data-show-ind>
+          <li>OCR and extraction for legacy petroleum archives</li>
+          <li>Semantic search across wells, fields, and operators</li>
+          <li>Source-linked answers with document traceability</li>
+          <li>Built for historical reports from 1969 onward</li>
+        </ul>
+        <ul class="product-features" data-show-ent>
+          <li>Multi-user workspaces with role-based access</li>
+          <li>SSO (SAML / OIDC) and audit logging</li>
+          <li>Private deployment — VPC, on-prem, or sovereign cloud</li>
+          <li>Custom integrations and white-glove onboarding</li>
+        </ul>
+      </article>
+
+      <!-- DDR -->
+      <article class="product-card">
+        <div class="product-icon" aria-hidden="true">
+          <!-- Offshore rig -->
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 14 L32 4 L46 14"/>
+            <path d="M32 4 L32 30"/>
+            <path d="M22 22 L42 22"/>
+            <rect x="16" y="30" width="32" height="14"/>
+            <path d="M16 36 L48 36" stroke-opacity=".5"/>
+            <path d="M20 44 L18 56 M28 44 L28 56 M36 44 L36 56 M44 44 L46 56"/>
+            <path d="M4 58 Q12 54 20 58 T36 58 T52 58 T60 58" />
+            <path d="M4 62 Q12 58 20 62 T36 62 T52 62 T60 62" stroke-opacity=".5"/>
+            <circle cx="32" cy="8" r="1.4" fill="currentColor" stroke="none" class="ic-accent"/>
+          </svg>
+        </div>
+
+        <h3 class="product-name">DDR</h3>
+        <p class="product-sub">Structured drilling report automation</p>
+        <p class="product-desc">
+          Turn daily drilling reports into clean, standardized, queryable
+          data for faster operational review.
+        </p>
+
+        <div class="price-block">
+          <div class="price" data-plan-price>
+            <span class="price-pre" data-show-ind>From</span>
+            <span class="price-amt" data-show-ind>€490</span>
+            <span class="price-per" data-show-ind>/ month</span>
+            <span class="price-amt" data-show-ent>Custom</span>
+          </div>
+          <div class="price-note">
+            <span data-show-ind>Billed annually · per asset</span>
+            <span data-show-ent>For teams, operators, and multi-asset deployments</span>
+          </div>
+        </div>
+
+        <a class="btn btn-ghost btn-lg product-cta" href="#contact">
+          <span data-show-ind>Explore DDR</span>
+          <span data-show-ent>Request enterprise demo</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="product-divider"></div>
+
+        <ul class="product-features" data-show-ind>
+          <li>Extract activity, depth, NPT, mud, casing, and event data</li>
+          <li>Normalize reports across assets and contractors</li>
+          <li>Daily summaries and exception flags</li>
+          <li>Export-ready structured datasets</li>
+        </ul>
+        <ul class="product-features" data-show-ent>
+          <li>Multi-user workspaces for drilling and ops teams</li>
+          <li>SSO and granular access controls</li>
+          <li>Private deployment options</li>
+          <li>Custom integrations with Petrel, OFM, and in-house tools</li>
+        </ul>
+      </article>
+
+      <!-- Chatbot -->
+      <article class="product-card">
+        <div class="product-icon" aria-hidden="true">
+          <!-- Flare stack -->
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M28 26 L28 58 L36 58 L36 26"/>
+            <path d="M26 26 L38 26"/>
+            <path d="M22 58 L42 58"/>
+            <path d="M20 62 L44 62" stroke-opacity=".5"/>
+            <path d="M28 38 L36 38 M28 48 L36 48" stroke-opacity=".5"/>
+            <!-- Flame -->
+            <path class="ic-accent" d="M32 24 C28 20 30 16 30 12 C32 15 34 14 34 10 C36 14 38 16 36 20 C38 18 38 22 32 24 Z" stroke="currentColor" fill="none" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <h3 class="product-name">Oil &amp; Gas Chatbot</h3>
+        <p class="product-sub">Domain-specific AI assistant</p>
+        <p class="product-desc">
+          Ask technical, operational, and archive-related questions through
+          a secure assistant trained around oil and gas workflows.
+        </p>
+
+        <div class="price-block">
+          <div class="price" data-plan-price>
+            <span class="price-pre" data-show-ind>From</span>
+            <span class="price-amt" data-show-ind>€290</span>
+            <span class="price-per" data-show-ind>/ month</span>
+            <span class="price-amt" data-show-ent>Custom</span>
+          </div>
+          <div class="price-note">
+            <span data-show-ind>Billed annually · per seat</span>
+            <span data-show-ent>For teams, operators, and multi-asset deployments</span>
+          </div>
+        </div>
+
+        <a class="btn btn-ghost btn-lg product-cta" href="#contact">
+          <span data-show-ind>Try the chatbot</span>
+          <span data-show-ent>Talk to sales</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="product-divider"></div>
+
+        <ul class="product-features" data-show-ind>
+          <li>Natural-language queries over uploaded documents</li>
+          <li>Oilfield terminology-aware responses</li>
+          <li>Citations back to source material</li>
+          <li>Configurable access controls and workspaces</li>
+        </ul>
+        <ul class="product-features" data-show-ent>
+          <li>Multi-user workspaces with team-level knowledge</li>
+          <li>SSO, audit logging, and data residency controls</li>
+          <li>Private deployment with isolated model context</li>
+          <li>Custom connectors for internal systems</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="products-fine">
+      Prices are indicative and may vary by archive size, deployment model,
+      and integration requirements.
+    </p>
+  </section>
+
+  <!-- ================= CAPABILITIES ================= -->
+  <section id="capabilities" class="capabilities">
+    <div class="rule"></div>
+    <div class="cap-head">
+      <div class="section-label">Capabilities</div>
+      <h2 class="display">Built for the people who actually<br/>read the well logs.</h2>
+    </div>
+
+    <div class="cap-grid">
+      <article class="cap-card cap-wide">
+        <div class="cap-card-grid" aria-hidden="true"></div>
+        <header>
+          <span class="cap-pill">Reservoir intelligence</span>
+          <h3>Production decline, reconstructed.</h3>
+          <p>
+            Rebuild a 30-year production curve in minutes — even when the only
+            source is a stack of 1980s monthly allocation reports.
+          </p>
+        </header>
+
+        <div class="chart" aria-hidden="true">
+          <svg viewBox="0 0 600 200" preserveAspectRatio="none" width="100%" height="200">
+            <defs>
+              <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0D9488" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+              </linearGradient>
+              <pattern id="gGrid" width="50" height="40" patternUnits="userSpaceOnUse">
+                <path d="M50 0 L0 0 0 40" fill="none" stroke="#2A2B2C" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="200" fill="url(#gGrid)"/>
+            <path d="M0,40 C80,55 140,80 220,95 C300,110 360,120 420,140 C480,160 540,168 600,172"
+                  fill="none" stroke="#5EEAD4" stroke-width="2"/>
+            <path d="M0,40 C80,55 140,80 220,95 C300,110 360,120 420,140 C480,160 540,168 600,172 L600,200 L0,200 Z"
+                  fill="url(#gFill)"/>
+            <path d="M0,80 C80,95 140,118 220,128 C300,138 360,150 420,165 C480,178 540,184 600,188"
+                  fill="none" stroke="#9B9D9F" stroke-dasharray="3 4" stroke-width="1.2"/>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7B7C7E">
+              <text x="6" y="14">PROD bbl/d</text>
+              <text x="6" y="195">'71</text>
+              <text x="150" y="195">'80</text>
+              <text x="290" y="195">'90</text>
+              <text x="430" y="195">'00</text>
+              <text x="565" y="195">'12</text>
+            </g>
+          </svg>
+        </div>
+
+        <footer class="cap-foot">
+          <span class="kv-mono"><span>FIELD</span><span>EKOFISK 2/4-B</span></span>
+          <span class="kv-mono"><span>POINTS</span><span>14,892</span></span>
+          <span class="kv-mono"><span>CONFIDENCE</span><span class="status-ok">94%</span></span>
+        </footer>
+      </article>
+
+      <article class="cap-card">
+        <header>
+          <span class="cap-pill">Lithology graph</span>
+          <h3>Stratigraphy on demand.</h3>
+          <p>Lithology columns parsed and aligned across operators and decades.</p>
+        </header>
+        <div class="lith" aria-hidden="true">
+          <div class="lith-bar" data-label="Sand"      style="--c:#E8E4DB; --h:18%"></div>
+          <div class="lith-bar" data-label="Shale"     style="--c:#56585A; --h:24%"></div>
+          <div class="lith-bar" data-label="Limestone" style="--c:#B8BABB; --h:14%"></div>
+          <div class="lith-bar" data-label="Chalk"     style="--c:#D4D5D6; --h:22%"></div>
+          <div class="lith-bar" data-label="Salt"      style="--c:#0D9488; --h:8%"></div>
+          <div class="lith-bar" data-label="Basement"  style="--c:#2A2B2C; --h:14%"></div>
+        </div>
+        <footer class="cap-foot">
+          <span class="kv-mono"><span>DEPTH</span><span>0 → 4,128m</span></span>
+          <span class="kv-mono"><span>WELL</span><span>NCS-2847-A</span></span>
+        </footer>
+      </article>
+
+      <article class="cap-card">
+        <header>
+          <span class="cap-pill">Source-grounded</span>
+          <h3>Every answer cites a page.</h3>
+          <p>Aurora never makes up a number. Every figure links back to the scan, page, and field signature it came from.</p>
+        </header>
+        <div class="cite-list">
+          <div class="cite"><span>WELL_REPORT_1971_ECO_2-4B.pdf</span><span class="muted">p. 14</span></div>
+          <div class="cite"><span>FIELD_LOG_1973_NPD_VOL3.pdf</span><span class="muted">p. 207</span></div>
+          <div class="cite"><span>MUD_WEIGHT_MEMO_NORDSEA.tif</span><span class="muted">p. 2</span></div>
+          <div class="cite"><span>ALLOC_REPORT_1985_Q3.pdf</span><span class="muted">p. 41</span></div>
+        </div>
+      </article>
+
+      <article class="cap-card cap-wide">
+        <header>
+          <span class="cap-pill">Operator console</span>
+          <h3>The query, the source, the answer — in one pane.</h3>
+          <p>Drop a question in plain English, in Norwegian, or in Arabic. Aurora returns a structured answer with the original 1970s document open beside it.</p>
+        </header>
+        <div class="console" aria-hidden="true">
+          <div class="con-row con-row-q">
+            <span class="con-prompt">›</span>
+            <span>What was the average mud weight on Ekofisk wells drilled before 1980?</span>
+          </div>
+          <div class="con-row con-row-a">
+            <div class="con-line"><span class="muted">aurora /</span> 1.42s · 14 sources</div>
+            <div class="con-answer">
+              <span class="con-num">1.62</span>
+              <span class="con-unit">SG (specific gravity)</span>
+              <span class="con-delta">±0.04 across 47 wells</span>
+            </div>
+            <div class="con-cites">
+              <span>NPD_VOL3</span><span>ECO_2-4B</span><span>NORDSEA_71</span><span>+11 more</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= STATS BAND ================= -->
+  <section class="stats">
+    <div class="rule"></div>
+    <div class="stats-head">
+      <div class="section-label">By the numbers</div>
+      <h2 class="display">Twelve months of restoration.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">2.4<span class="unit">PB</span></div>
+        <div class="stat-lbl">Archive surface area indexed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">487k</div>
+        <div class="stat-lbl">Wells with restored metadata</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98.6<span class="unit">%</span></div>
+        <div class="stat-lbl">Citation accuracy on Aurora answers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">14<span class="unit">d</span></div>
+        <div class="stat-lbl">Median onboarding for a new archive</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REGIONS ================= -->
+  <section id="regions" class="regions">
+    <div class="rule"></div>
+    <div class="regions-head">
+      <div class="section-label">Where we operate</div>
+      <h2 class="display">From the North Sea<br/>to the Arabian Gulf.</h2>
+      <p class="lead lead-narrow">
+        Wellvector is built for the two regions that wrote the modern history of
+        offshore drilling — and that are now writing its next chapter.
+      </p>
+    </div>
+
+    <div class="region-grid">
+      <article class="region region-no">
+        <div class="region-tag">PRIMARY · NCS</div>
+        <h3 class="region-title">Norway</h3>
+        <p>
+          Headquartered in Stavanger. Direct integrations with the Norwegian
+          Petroleum Directorate and the major operators of the Norwegian
+          Continental Shelf — from Ekofisk to Johan Sverdrup.
+        </p>
+        <div class="region-stats">
+          <div><span class="rs-k">FIELDS</span><span class="rs-v">128</span></div>
+          <div><span class="rs-k">OPERATORS</span><span class="rs-v">11</span></div>
+          <div><span class="rs-k">EARLIEST RECORD</span><span class="rs-v">1969</span></div>
+        </div>
+      </article>
+
+      <article class="region region-me">
+        <div class="region-tag">PRIMARY · MENA</div>
+        <h3 class="region-title">Middle East</h3>
+        <p>
+          Active deployments across the UAE, Saudi Arabia, and Qatar. We work
+          with national operators to digitize archival logs from the foundational
+          fields of the Arabian Gulf.
+        </p>
+        <div class="region-stats">
+          <div><span class="rs-k">FIELDS</span><span class="rs-v">94</span></div>
+          <div><span class="rs-k">OPERATORS</span><span class="rs-v">7</span></div>
+          <div><span class="rs-k">EARLIEST RECORD</span><span class="rs-v">1958</span></div>
+        </div>
+      </article>
+
+      <article class="region region-row">
+        <div class="region-tag">EXPANDING</div>
+        <h3 class="region-title">Rest of world</h3>
+        <p>
+          Pilots underway in the UK Continental Shelf, the Gulf of Mexico, and
+          Brazil's Campos Basin. If you have a forty-year archive of wells, we
+          can read it.
+        </p>
+        <div class="region-stats">
+          <div><span class="rs-k">PILOTS</span><span class="rs-v">5</span></div>
+          <div><span class="rs-k">REGIONS</span><span class="rs-v">3</span></div>
+          <div><span class="rs-k">STATUS</span><span class="rs-v">2026 · Q3</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TEAM / VALUES ================= -->
+  <section id="team" class="team">
+    <div class="rule"></div>
+    <div class="team-head">
+      <div class="section-label">What we stand for</div>
+      <h2 class="display">Four values. One discipline.</h2>
+    </div>
+
+    <div class="values">
+      <div class="val"><span class="val-tick"></span><span class="val-k">Integrity</span><span class="val-d">Every datapoint cites its source. No exceptions.</span></div>
+      <div class="val"><span class="val-tick"></span><span class="val-k">Curiosity</span><span class="val-d">We read the 1971 well report. And the one from '73. And the one from '85.</span></div>
+      <div class="val"><span class="val-tick"></span><span class="val-k">Innovation</span><span class="val-d">AI for the hardest, oldest, dirtiest data in industry.</span></div>
+      <div class="val"><span class="val-tick"></span><span class="val-k">Ambition</span><span class="val-d">Rebuilding the institutional memory of an entire industry.</span></div>
+    </div>
+
+    <div class="quote-band">
+      <div class="quote-mark" aria-hidden="true">"</div>
+      <blockquote>
+        <p><em>We honor the heroes who built this industry — and we hand their work back to the engineers building what comes next.</em></p>
+        <footer>— The Wellvector team · Stavanger / Abu Dhabi</footer>
+      </blockquote>
+    </div>
+
+    <div class="profiles-wrap" aria-label="Leadership team">
+      <div class="profiles-head">
+        <div class="section-label">Leadership</div>
+        <p class="profiles-note">Icon-based profiles for now. Names can be replaced once the final team list is confirmed.</p>
+      </div>
+
+      <div class="profiles-grid">
+        <article class="profile-card">
+          <div class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="18" r="8"></circle>
+              <path d="M18 50c2.6-8 8.6-12 14-12s11.4 4 14 12"></path>
+              <path d="M48 16l3 3 6-6"></path>
+            </svg>
+          </div>
+          <h3 class="profile-name">Name To Be Announced</h3>
+          <p class="profile-role">Chief Executive Officer</p>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="15" y="14" width="34" height="22" rx="4"></rect>
+              <path d="M22 44h20"></path>
+              <path d="M28 36v8"></path>
+              <path d="M36 36v8"></path>
+              <path d="M23 22h18"></path>
+              <path d="M23 28h10"></path>
+            </svg>
+          </div>
+          <h3 class="profile-name">Name To Be Announced</h3>
+          <p class="profile-role">Chief Technology Officer</p>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 24h28"></path>
+              <path d="M18 32h28"></path>
+              <path d="M18 40h20"></path>
+              <path d="M46 18l-4 4"></path>
+              <path d="M40 18l6 6"></path>
+              <rect x="14" y="14" width="36" height="36" rx="8"></rect>
+            </svg>
+          </div>
+          <h3 class="profile-name">Name To Be Announced</h3>
+          <p class="profile-role">Chief Product Officer</p>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 24h28"></path>
+              <path d="M18 32h18"></path>
+              <path d="M18 40h24"></path>
+              <circle cx="46" cy="32" r="6"></circle>
+              <path d="M46 22v4"></path>
+              <path d="M46 38v4"></path>
+            </svg>
+          </div>
+          <h3 class="profile-name">Name To Be Announced</h3>
+          <p class="profile-role">Chief Operating Officer</p>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 42l8-10 8 6 12-16"></path>
+              <path d="M18 22v20h28"></path>
+              <circle cx="26" cy="32" r="2"></circle>
+              <circle cx="34" cy="38" r="2"></circle>
+              <circle cx="46" cy="22" r="2"></circle>
+            </svg>
+          </div>
+          <h3 class="profile-name">Name To Be Announced</h3>
+          <p class="profile-role">VP Data &amp; AI</p>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 42l10-16 9 10 9-16"></path>
+              <path d="M42 20h8v8"></path>
+              <path d="M30 46h20"></path>
+              <path d="M18 46h6"></path>
+            </svg>
+          </div>
+          <h3 class="profile-name">Name To Be Announced</h3>
+          <p class="profile-role">VP Commercial &amp; Partnerships</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA / CONTACT ================= -->
+  <section id="contact" class="cta">
+    <div class="cta-grid-bg" aria-hidden="true"></div>
+    <div class="cta-inner">
+      <div class="section-label">Get started</div>
+      <h2 class="display">
+        See your archive,<br/>
+        <em>instantly</em> queryable.
+      </h2>
+      <p class="lead lead-narrow">
+        Bring us a sample of your well files — paper, scan, or LAS — and we'll
+        return a working Aurora workspace inside two weeks.
+      </p>
+
+      <form class="cta-form" onsubmit="event.preventDefault();">
+        <label class="vh" for="cta-email">Work email</label>
+        <input id="cta-email" type="email" placeholder="you@operator.com" required />
+        <button type="submit" class="btn btn-primary btn-lg">Request demo <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="cta-fineprint">No spam. We reply within one business day, Stavanger time.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="rule"></div>
+    <div class="footer-grid">
+      <div class="foot-col foot-brand">
+        <a class="brand brand-foot" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="14" fill="#E8E4DB"/><text x="32" y="46" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="40" fill="#171718">W</text></svg>
+          </span>
+          <span class="brand-word">Wellvector</span>
+        </a>
+        <p class="foot-tag"><em>The future of finding the past.</em></p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Platform</div>
+        <a href="#platform">Aurora</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#">Integrations</a>
+        <a href="#">Security</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Company</div>
+        <a href="#team">About</a>
+        <a href="#regions">Regions</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Contact</div>
+        <a href="mailto:hello@wellvector.com">hello@wellvector.com</a>
+        <a href="#">Stavanger, NO</a>
+        <a href="#">Abu Dhabi, AE</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Wellvector AS</span>
+      <span>v2.0 · April 2026</span>
+      <span>All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
